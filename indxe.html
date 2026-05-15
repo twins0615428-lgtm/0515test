@@ -1,0 +1,1500 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>정남진 장흥 물축제 2026</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&family=Black+Han+Sans&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- jQuery -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+  <style>
+    /* ===== CSS RESET & VARIABLES ===== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --main:    #0056B3;
+      --main-dk: #003d80;
+      --sub:     #87CEEB;
+      --sub-lt:  #c8e9f8;
+      --accent:  #FFD700;
+      --accent2: #ff6b35;
+      --base:    #FFFFFF;
+      --text:    #333333;
+      --text-lt: #666666;
+      --shadow:  0 8px 32px rgba(0,86,179,0.15);
+      --radius:  16px;
+      --ff-head: 'Black Han Sans', 'Noto Sans KR', sans-serif;
+      --ff-body: 'Noto Sans KR', sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--ff-body);
+      color: var(--text);
+      background: var(--base);
+      overflow-x: hidden;
+    }
+
+    img { display: block; max-width: 100%; }
+    a  { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* ===== SCROLLBAR ===== */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--sub-lt); }
+    ::-webkit-scrollbar-thumb { background: var(--main); border-radius: 3px; }
+
+    /* ===== UTILITY ===== */
+    .container { width: 90%; max-width: 1160px; margin: 0 auto; }
+    .section-title {
+      font-family: var(--ff-head);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 500;
+      color: var(--main);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+    .section-sub {
+      text-align: center;
+      color: var(--text-lt);
+      font-size: .95rem;
+      margin-bottom: 2.8rem;
+    }
+    .section-sub span { color: var(--main); font-weight: 700; }
+    .badge {
+      display: inline-block;
+      padding: .25rem .75rem;
+      background: var(--accent);
+      color: #222;
+      border-radius: 50px;
+      font-size: .78rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      margin-bottom: .8rem;
+    }
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity .7s ease, transform .7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===== TOP BAND ===== */
+    #top-band {
+      background: var(--main-dk);
+      color: #fff;
+      text-align: center;
+      font-size: .82rem;
+      padding: .45rem 1rem;
+      letter-spacing: .04em;
+    }
+    #top-band strong { color: var(--accent); }
+
+    /* ===== NAVBAR ===== */
+    #navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid var(--sub-lt);
+      transition: box-shadow .3s;
+    }
+    #navbar.scrolled { box-shadow: 0 4px 20px rgba(0,86,179,.12); }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .nav-logo .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--main);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 1.2rem;
+    }
+    .nav-logo .logo-text {
+      font-family: var(--ff-head);
+      font-size: 1.1rem;
+      color: var(--main);
+      line-height: 1.2;
+    }
+    .nav-logo .logo-text small {
+      display: block;
+      font-family: var(--ff-body);
+      font-size: .7rem;
+      font-weight: 400;
+      color: var(--text-lt);
+    }
+
+    .gnb {
+      display: flex;
+      gap: 2rem;
+      align-items: center;
+    }
+    .gnb a {
+      font-size: .92rem;
+      font-weight: 600;
+      color: var(--text);
+      position: relative;
+      padding-bottom: 8px;
+      transition: color .2s;
+    }
+    .gnb a::after {
+      content: '';
+      position: absolute; bottom: 0; left: 0;
+      width: 0; height: 2px;
+      background: var(--main);
+      transition: width .3s;
+    }
+    .gnb a:hover { color: var(--main); }
+    .gnb a:hover::after { width: 100%; }
+
+    .btn-reserve-nav {
+      background: var(--main);
+      color: #fff !important;
+      padding: .45rem 1.2rem;
+      border-radius: 50px;
+      font-size: .85rem !important;
+      font-weight: 700 !important;
+      transition: background .2s, transform .2s !important;
+    }
+    .btn-reserve-nav::after { display: none !important; }
+    .btn-reserve-nav:hover {
+      background: var(--main-dk) !important;
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+
+    .nav-hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--main);
+      border-radius: 2px;
+      transition: .3s;
+    }
+
+    /* Mobile Nav */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      background: var(--base);
+      border-top: 1px solid var(--sub-lt);
+      padding: 1rem 1.5rem 1.5rem;
+      gap: .8rem;
+    }
+    .mobile-menu a {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: .5rem 0;
+      border-bottom: 1px solid #f0f0f0;
+      display: flex; align-items: center; gap: .5rem;
+    }
+    .mobile-menu a:hover { color: var(--main); }
+
+    /* ===== HERO ===== */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      background: linear-gradient(160deg, #003d80 0%, #0056B3 40%, #1a8fc4 70%, #87CEEB 100%);
+    }
+
+    /* Animated waves */
+    .wave-container {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 220px;
+      overflow: hidden;
+    }
+    .wave {
+      position: absolute;
+      bottom: 0; left: -100%;
+      width: 300%;
+      height: 100%;
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M0,60 C150,120 350,0 600,60 C850,120 1050,0 1200,60 L1200,120 L0,120 Z' fill='%23ffffff'/%3E%3C/svg%3E") repeat-x;
+      background-size: 600px 120px;
+    }
+    .wave1 { animation: wave-move 8s linear infinite; opacity: 1; }
+    .wave2 { animation: wave-move 12s linear infinite reverse; opacity: .4; bottom: 10px; }
+    .wave3 { animation: wave-move 16s linear infinite; opacity: .25; bottom: 20px; }
+    @keyframes wave-move { from { left: -100%; } to { left: 0; } }
+
+    /* Bubbles */
+    .bubbles { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+    .bubble {
+      position: absolute;
+      border-radius: 50%;
+      background: rgba(255,255,255,.12);
+      animation: bubble-rise linear infinite;
+    }
+    @keyframes bubble-rise {
+      0%   { transform: translateY(100vh) scale(0); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: .6; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      color: #fff;
+      padding: 6rem 1rem 14rem;
+      width: 100%;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--accent);
+      color: #222;
+      font-size: .82rem;
+      font-weight: 700;
+      padding: .3rem 1rem;
+      border-radius: 50px;
+      letter-spacing: .08em;
+      margin-bottom: 1.2rem;
+      animation: fadeInDown .8s .2s both;
+    }
+    .hero-title {
+      font-family: var(--ff-head);
+      font-size: clamp(2.4rem, 8vw, 5.5rem);
+      font-weight: 550;
+      line-height: 1.1;
+      text-shadow: 0 4px 20px rgba(0,0,0,.3);
+      margin-bottom: 1rem;
+      animation: fadeInUp .8s .4s both;
+    }
+    .hero-title .accent { color: var(--accent); }
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.3rem);
+      opacity: .9;
+      margin-bottom: 2.4rem;
+      font-weight: 300;
+      letter-spacing: .04em;
+      animation: fadeInUp .8s .6s both;
+    }
+
+    /* Countdown */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      margin-bottom: 2.5rem;
+      animation: fadeInUp .8s .8s both;
+    }
+    .cd-item {
+      background: rgba(255,255,255,.15);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255,255,255,.3);
+      border-radius: 12px;
+      padding: 1rem .8rem .6rem;
+      min-width: 72px;
+    }
+    .cd-num {
+      font-family: var(--ff-head);
+      font-size: 2.2rem;
+      line-height: 1;
+      color: var(--accent);
+    }
+    .cd-label {
+      font-size: .65rem;
+      letter-spacing: .08em;
+      opacity: .85;
+      margin-top: .3rem;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeInUp .8s 1s both;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #222;
+      font-weight: 800;
+      font-size: 1rem;
+      padding: .9rem 2.4rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: transform .2s, box-shadow .2s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 8px 28px rgba(255,215,0,.5);
+    }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      padding: .9rem 2rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,.7);
+      cursor: pointer;
+      transition: background .2s, border-color .2s, transform .2s;
+      display: inline-flex; align-items: center; gap: .5rem;
+    }
+    .btn-ghost:hover {
+      background: rgba(255,255,255,.15);
+      border-color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* Scroll hint */
+    .scroll-hint {
+      position: absolute;
+      bottom: 180px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      color: rgba(255,255,255,.7);
+      font-size: .75rem;
+      animation: bounce 2s infinite;
+      z-index: 3;
+    }
+    @keyframes bounce {
+      0%,100% { transform: translateX(-50%) translateY(0); }
+      50%      { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* Keyframes from animate.css simplified */
+    @keyframes fadeInDown {
+      from { opacity:0; transform: translateY(-20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    /* ===== ABOUT ===== */
+    #about {
+      padding: 5rem 0;
+      background: #f7fbff;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2.5rem;
+    }
+    .about-card {
+      background: #fff;
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: transform .3s, box-shadow .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .about-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--main), var(--sub));
+    }
+    .about-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 16px 40px rgba(0,86,179,.18);
+    }
+    .about-icon {
+      width: 60px; height: 60px;
+      background: linear-gradient(135deg, var(--main), var(--sub));
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1rem;
+      color: #fff;
+      font-size: 1.5rem;
+    }
+    .about-card h3 {
+      font-size: .8rem;
+      color: var(--text-lt);
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      margin-bottom: .4rem;
+    }
+    .about-card p {
+      font-family: var(--ff-head);
+      font-size: 1.3rem;
+      font-weight: 100;
+      color: var(--main);
+      line-height: 1.4;
+    }
+    .about-card p small {
+      font-family: var(--ff-body);
+      font-size: .82rem;
+      color: var(--text-lt);
+      font-weight: 400;
+      display: block;
+    }
+
+    .about-banner {
+      margin-top: 3rem;
+      background: linear-gradient(135deg, var(--main) 0%, #1a8fc4 100%);
+      border-radius: var(--radius);
+      padding: 2.5rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 2rem;
+      flex-wrap: wrap;
+      color: #fff;
+    }
+    .about-banner-img {
+      width: 240px;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .about-banner-text h3 {
+      font-family: var(--ff-head);
+      font-size: 1.8rem;
+      font-weight: 200;
+      margin-bottom: .8rem;
+      color: var(--accent);
+    }
+    .about-banner-text p {
+      font-size: .95rem;
+      line-height: 1.8;
+      opacity: .92;
+    }
+
+    /* ===== PROGRAM ===== */
+    #program {
+      padding: 5rem 0;
+      background: #fff;
+    }
+    .tab-nav {
+      display: flex;
+      justify-content: center;
+      gap: 0;
+      margin-bottom: 2.8rem;
+      background: #f0f4f8;
+      border-radius: 50px;
+      padding: 6px;
+      max-width: 380px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .tab-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      padding: .65rem 1.2rem;
+      border-radius: 50px;
+      font-family: var(--ff-body);
+      font-size: .9rem;
+      font-weight: 700;
+      color: var(--text-lt);
+      cursor: pointer;
+      transition: .25s;
+      display: flex; align-items: center; justify-content: center; gap: .4rem;
+    }
+    .tab-btn.active {
+      background: var(--main);
+      color: #fff;
+      box-shadow: 0 4px 14px rgba(0,86,179,.35);
+    }
+
+    .tab-content { display: none; }
+    .tab-content.active { display: block; }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .prog-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform .3s;
+      background: #fff;
+    }
+    .prog-card:hover { transform: translateY(-6px); }
+    .prog-card img { width: 100%; height: 220px; object-fit: cover; }
+    .prog-card-body { padding: 1.5rem; }
+    .prog-tag {
+      display: inline-block;
+      background: var(--sub-lt);
+      color: var(--main);
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .2rem .6rem;
+      border-radius: 4px;
+      margin-bottom: .6rem;
+      letter-spacing: .05em;
+    }
+    .prog-card-body h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-bottom: .5rem;
+    }
+    .prog-card-body p {
+      font-size: .88rem;
+      color: var(--text-lt);
+      line-height: 1.7;
+    }
+    .prog-meta {
+      display: flex;
+      gap: 1rem;
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid #f0f0f0;
+      font-size: .8rem;
+      color: var(--text-lt);
+    }
+    .prog-meta span { display: flex; align-items: center; gap: .3rem; }
+    .prog-meta i { color: var(--main); }
+
+    /* ===== GUIDE ===== */
+    #guide {
+      padding: 5rem 0;
+      background: linear-gradient(180deg, #f7fbff 0%, #e8f4fd 100%);
+    }
+    .guide-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .guide-card {
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .guide-card-header {
+      background: linear-gradient(135deg, var(--main), var(--sub));
+      color: #fff;
+      padding: 1.2rem 1.5rem;
+      display: flex; align-items: center; gap: .7rem;
+    }
+    .guide-card-header h3 { font-size: 1.05rem; font-weight: 700; }
+    .guide-card-header i { font-size: 1.2rem; }
+    .guide-card-body { padding: 1.5rem; }
+
+    .photozone-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .photo-item { position: relative; border-radius: 10px; overflow: hidden; }
+    .photo-item img { width: 100%; height: 130px; object-fit: cover; display: block; }
+    .photo-label {
+      position: absolute; bottom: 0; left: 0; right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,.7));
+      color: #fff;
+      font-size: .78rem;
+      font-weight: 600;
+      padding: .8rem .5rem .4rem;
+      text-align: center;
+    }
+
+    .facility-list { display: flex; flex-direction: column; gap: .9rem; }
+    .facility-item {
+      display: flex; align-items: flex-start; gap: .8rem;
+      padding: .8rem;
+      background: #f7fbff;
+      border-radius: 10px;
+    }
+    .facility-item .fi-icon {
+      width: 38px; height: 38px;
+      background: var(--main);
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: .9rem;
+      flex-shrink: 0;
+    }
+    .facility-item h4 { font-size: .9rem; font-weight: 700; margin-bottom: .2rem; }
+    .facility-item p  { font-size: .8rem; color: var(--text-lt); line-height: 1.5; }
+
+    /* Map placeholder */
+    .map-placeholder {
+      margin-top: 2.5rem;
+      background: #fff;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .map-placeholder img { width: 100%; height: 340px; object-fit: cover; }
+    .map-info {
+      display: flex;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+      padding: 1.5rem;
+      border-top: 1px solid #eee;
+    }
+    .map-info-item { display: flex; align-items: center; gap: .5rem; font-size: .88rem; }
+    .map-info-item i { color: var(--main); font-size: 1rem; }
+
+    /* ===== LOGISTICS ===== */
+    #logistics {
+      padding: 5rem 0;
+      background: #fff;
+    }
+    .logistics-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2rem;
+    }
+    .table-card {
+      background: #fff;
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+    .table-card-header {
+      background: var(--main);
+      color: #fff;
+      padding: 1.1rem 1.5rem;
+      display: flex; align-items: center; gap: .6rem;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .styled-table { width: 100%; border-collapse: collapse; }
+    .styled-table thead th {
+      background: var(--sub-lt);
+      color: var(--main);
+      font-size: .8rem;
+      font-weight: 700;
+      padding: .75rem 1rem;
+      text-align: left;
+      letter-spacing: .04em;
+    }
+    .styled-table tbody tr { border-bottom: 1px solid #f0f0f0; }
+    .styled-table tbody tr:last-child { border-bottom: none; }
+    .styled-table tbody td {
+      padding: .75rem 1rem;
+      font-size: .85rem;
+      color: var(--text);
+    }
+    .styled-table tbody tr:nth-child(even) { background: #fafcff; }
+    .styled-table tbody tr:hover { background: #f0f7ff; }
+    .table-badge {
+      display: inline-block;
+      background: var(--accent);
+      color: #222;
+      font-size: .7rem;
+      font-weight: 700;
+      padding: .1rem .45rem;
+      border-radius: 4px;
+    }
+
+    .parking-info {
+      padding: 1.5rem;
+    }
+    .parking-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: .7rem 0;
+      border-bottom: 1px dashed #eee;
+      font-size: .88rem;
+    }
+    .parking-item:last-child { border-bottom: none; }
+    .parking-item .pk-label { color: var(--text-lt); }
+    .parking-item .pk-val { font-weight: 700; color: var(--main); }
+
+    .notice-box {
+      margin-top: 2rem;
+      background: #fff9e6;
+      border-left: 4px solid var(--accent);
+      border-radius: 0 var(--radius) var(--radius) 0;
+      padding: 1.2rem 1.5rem;
+    }
+    .notice-box h4 { color: #a07700; font-size: .9rem; margin-bottom: .5rem; display: flex; align-items: center; gap: .4rem; }
+    .notice-box ul { padding-left: 1rem; }
+    .notice-box li { font-size: .83rem; color: #666; line-height: 1.8; list-style: disc; }
+
+    /* ===== FOOTER ===== */
+    #footer {
+      background: #0c1f3a;
+      color: rgba(255,255,255,.75);
+      padding: 3.5rem 0 2rem;
+    }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 3rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+    .footer-brand .logo-text { color: var(--sub); font-family: var(--ff-head); font-size: 1.2rem; margin-bottom: .6rem; }
+    .footer-brand p { font-size: .83rem; line-height: 1.8; opacity: .75; }
+    .footer-brand .contact { margin-top: 1rem; font-size: .83rem; }
+    .footer-brand .contact span { display: block; margin-bottom: .3rem; }
+    .footer-brand .contact i { color: var(--sub); margin-right: .4rem; }
+
+    .footer-col h4 {
+      color: #fff;
+      font-size: .88rem;
+      font-weight: 700;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .footer-col ul li { margin-bottom: .5rem; }
+    .footer-col ul li a { font-size: .83rem; color: rgba(255,255,255,.65); transition: color .2s; }
+    .footer-col ul li a:hover { color: var(--accent); }
+
+    .sns-links {
+      display: flex; gap: .6rem; margin-top: 1rem;
+    }
+    .sns-link {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: rgba(255,255,255,.1);
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(255,255,255,.7);
+      font-size: .95rem;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .sns-link:hover { background: var(--main); color: #fff; transform: translateY(-2px); }
+
+    .footer-bottom {
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: .5rem;
+      font-size: .78rem;
+      opacity: .6;
+    }
+
+    /* ===== FAB ===== */
+    .fab {
+      position: fixed;
+      bottom: 2rem;
+      right: 1.8rem;
+      z-index: 999;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: .6rem;
+    }
+    .fab-main {
+      width: 60px; height: 60px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #222;
+      border: none;
+      font-size: 1.4rem;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(255,215,0,.5);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform .25s, box-shadow .25s;
+      animation: pulse 2s infinite;
+    }
+    .fab-main:hover { transform: scale(1.1); box-shadow: 0 10px 30px rgba(255,215,0,.6); }
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 6px 20px rgba(255,215,0,.5); }
+      50%      { box-shadow: 0 6px 32px rgba(255,215,0,.8); }
+    }
+    .fab-label {
+      background: #222;
+      color: #fff;
+      font-size: .72rem;
+      font-weight: 700;
+      padding: .3rem .7rem;
+      border-radius: 50px;
+      white-space: nowrap;
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 900px) {
+      .guide-grid    { grid-template-columns: 1fr; }
+      .logistics-grid { grid-template-columns: 1fr; }
+      .footer-inner  { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 640px) {
+      .gnb { display: none; }
+      .nav-hamburger { display: flex; }
+      .about-banner { flex-direction: column; text-align: center; }
+      .about-banner-img { width: 100%; }
+      .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .countdown { gap: .5rem; }
+      .cd-item { min-width: 60px; padding: .8rem .5rem .5rem; }
+      .cd-num { font-size: 1.8rem; }
+      .tab-nav { max-width: 320px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAND -->
+  <div id="top-band">
+    🎉 <strong>2026 정남진 장흥 물축제</strong> &nbsp;|&nbsp; 2026년 7월 25일(토) ~ 8월 2일(일) &nbsp;|&nbsp; 탐진강/편백숲우드랜드/빠삐용zip 일원
+  </div>
+
+  <!-- NAVBAR -->
+  <nav id="navbar">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">
+        <div class="logo-icon"><i class="fa-solid fa-droplet"></i></div>
+        <div class="logo-text">
+          정남진 장흥 물축제
+          <small>Jangheung Water Festival 2026</small>
+        </div>
+      </a>
+      <ul class="gnb">
+        <li><a href="#program">프로그램</a></li>
+        <li><a href="#guide">가이드</a></li>
+        <li><a href="#logistics">교통·주차</a></li>
+        <li><a href="#footer" class="btn-reserve-nav"><i class="fa-solid fa-calendar-check"></i> 예약하기</a></li>
+      </ul>
+      <div class="nav-hamburger" id="hamburger" aria-label="메뉴">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#program"   class="menu-link"><i class="fa-solid fa-star"></i> 프로그램</a>
+      <a href="#guide"     class="menu-link"><i class="fa-solid fa-map"></i> 가이드 &amp; 지도</a>
+      <a href="#logistics" class="menu-link"><i class="fa-solid fa-bus"></i> 교통 &amp; 주차</a>
+      <a href="#footer"    class="menu-link" style="color:var(--main);"><i class="fa-solid fa-calendar-check"></i> 예약하기</a>
+    </div>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section id="hero">
+    <div class="bubbles" id="bubbles"></div>
+
+    <div class="hero-content container">
+      <div class="hero-tag">🌊 2026 JANGHEUNG WATER FESTIVAL</div>
+      <h1 class="hero-title">
+        물과 숲의 휴양지,<br><span class="accent">장흥</span>으로!
+      </h1>
+      <p class="hero-subtitle">
+        7월 25일 ~ 8월 2일 &nbsp;·&nbsp; 탐진강/편백숲우드랜드/빠삐용zip 일원<br>
+        올여름 가장 시원하고 짜릿한 9일간의 축제
+      </p>
+
+      <!-- Countdown -->
+      <div class="countdown">
+        <div class="cd-item">
+          <div class="cd-num" id="cd-days">00</div>
+          <div class="cd-label">DAYS</div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-hours">00</div>
+          <div class="cd-label">HOURS</div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-mins">00</div>
+          <div class="cd-label">MINS</div>
+        </div>
+        <div class="cd-item">
+          <div class="cd-num" id="cd-secs">00</div>
+          <div class="cd-label">SECS</div>
+        </div>
+      </div>
+
+      <div class="hero-cta">
+        <button class="btn-primary" onclick="document.querySelector('#footer').scrollIntoView({behavior:'smooth'})">
+          <i class="fa-solid fa-ticket"></i> 지금 바로 예약
+        </button>
+        <button class="btn-ghost" onclick="document.querySelector('#program').scrollIntoView({behavior:'smooth'})">
+          <i class="fa-solid fa-play"></i> 프로그램 보기
+        </button>
+      </div>
+    </div>
+
+    <!-- Scroll hint -->
+    <div class="scroll-hint">
+      <i class="fa-solid fa-chevron-down"></i>
+      <span>스크롤</span>
+    </div>
+
+    <!-- Waves -->
+    <div class="wave-container">
+      <div class="wave wave1"></div>
+      <div class="wave wave2"></div>
+      <div class="wave wave3"></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about">
+    <div class="container">
+      <div class="reveal">
+        <div class="badge">FESTIVAL INFO</div>
+        <h2 class="section-title">장흥 물축제란?</h2>
+        <p class="section-sub">전남 장흥의 청정 자연 속에서 만끽하는 <span>대한민국 대표 여름 축제</span></p>
+      </div>
+
+      <div class="about-grid reveal">
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-calendar-days"></i></div>
+          <h3>PERIOD</h3>
+          <p>7월 25일 ~ 8월 2일<small>총 9일간 운영</small></p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-location-dot"></i></div>
+          <h3>VENUE</h3>
+          <p>탐진강 + 편백숲 우드랜드 + 빠삐용zip 일원<small>전라남도 장흥군 장흥읍 건산리 805</small></p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-users"></i></div>
+          <h3>VISITORS</h3>
+          <p>누적 100만 명+<small>매년 방문객 증가 추세</small></p>
+        </div>
+        <div class="about-card">
+          <div class="about-icon"><i class="fa-solid fa-star"></i></div>
+          <h3>PROGRAMS</h3>
+          <p>30가지 이상<small>다채로운 체험 프로그램</small></p>
+        </div>
+      </div>
+
+      <div class="about-banner reveal">
+        <img src="imgs/s1-img1.jpg" alt="축제 전경" class="about-banner-img" />
+        <div class="about-banner-text">
+          <h3>🌊 청정 장흥의 물로 만드는 특별한 여름</h3>
+          <p>
+            정남진 장흥은 청정 자연이 살아있는 곳입니다. 장흥댐의 맑고 시원한 물을 무대로
+            온 가족이 함께 즐길 수 있는 다양한 물 체험 프로그램을 운영합니다.<br>
+            20·30 세대를 위한 EDM 풀파티부터 아이와 함께하는 키즈 워터파크까지,
+            누구든 잊지 못할 여름을 만들어드립니다.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== PROGRAM ===== -->
+  <section id="program">
+    <div class="container">
+      <div class="reveal">
+        <div class="badge">PROGRAMS</div>
+        <h2 class="section-title">축제 프로그램</h2>
+        <p class="section-sub">연령과 취향에 맞는 <span>특별한 즐거움</span>을 선택하세요</p>
+      </div>
+
+      <!-- Tab Nav -->
+      <div class="tab-nav reveal">
+        <button class="tab-btn active" data-tab="young">
+          <i class="fa-solid fa-fire"></i> 2030 세대
+        </button>
+        <button class="tab-btn" data-tab="family">
+          <i class="fa-solid fa-house-chimney-user"></i> 가족 단위
+        </button>
+      </div>
+
+      <!-- Tab: 2030 -->
+      <div class="tab-content active" id="tab-young">
+        <div class="program-grid">
+          <div class="prog-card reveal">
+            <img src="imgs/s2-img1.jpg" alt="EDM 풀파티" />
+            <div class="prog-card-body">
+              <div class="prog-tag">🎵 EDM PARTY</div>
+              <h3>EDM 풀파티</h3>
+              <p>국내 유명 DJ들의 공연과 함께 물속에서 즐기는 초대형 풀파티! 매주 금·토 야간에 진행되며 화려한 레이저 쇼와 함께 올여름 최고의 밤을 선사합니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 매주 금·토 21:00</span>
+                <span><i class="fa-solid fa-location-dot"></i> 메인 풀장</span>
+              </div>
+            </div>
+          </div>
+          <div class="prog-card reveal">
+            <img src="imgs/s2-img2.png" alt="물싸움 대회" />
+            <div class="prog-card-body">
+              <div class="prog-tag">💦 WATER BATTLE</div>
+              <h3>지상 최대의 물싸움</h3>
+              <p>팀을 구성해 펼치는 대규모 물총 배틀! 수압 총기부터 대형 물풍선까지 다양한 무기로 우승팀을 가립니다. 우승팀에게는 특별 경품이 수여됩니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 매일 14:00, 16:00</span>
+                <span><i class="fa-solid fa-location-dot"></i> 야외 광장</span>
+              </div>
+            </div>
+          </div>
+          <div class="prog-card reveal">
+            <img src="imgs/s2-img3.jpg" alt="포토존" />
+            <div class="prog-card-body">
+              <div class="prog-tag">📸 PHOTO ZONE</div>
+              <h3>인스타 핫플 포토존</h3>
+              <p>SNS 감성을 자극하는 대형 포토 인스톨레이션! 물과 빛이 어우러진 환상적인 배경에서 인생샷을 남겨보세요. #장흥물축제 해시태그 이벤트도 진행됩니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 상시 운영</span>
+                <span><i class="fa-solid fa-location-dot"></i> 포토존 구역</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab: Family -->
+      <div class="tab-content" id="tab-family">
+        <div class="program-grid">
+          <div class="prog-card reveal">
+            <img src="imgs/s4-img1.jpg" alt="키즈 워터파크" />
+            <div class="prog-card-body">
+              <div class="prog-tag">🏊 KIDS ZONE</div>
+              <h3>키즈 워터파크</h3>
+              <p>미취학 아동부터 초등학생까지 안전하게 즐길 수 있는 전용 수영장! 얕은 물놀이 존, 물 미끄럼틀, 워터 스프레이 놀이기구 등 어린이 눈높이에 맞춘 공간입니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 매일 10:00~18:00</span>
+                <span><i class="fa-solid fa-location-dot"></i> 키즈 풀 구역</span>
+              </div>
+            </div>
+          </div>
+          <div class="prog-card reveal">
+            <img src="imgs/s4-img2.jpg" alt="물고기잡기" />
+            <div class="prog-card-body">
+              <div class="prog-tag">🐟 FISH CATCH</div>
+              <h3>맨손 물고기 잡기</h3>
+              <p>장흥의 청정 하천에서 직접 물고기를 잡아보는 전통 체험! 잡은 물고기는 즉석에서 요리 체험도 가능합니다. 아이들의 자연 감수성을 키워주는 소중한 기억이 됩니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 매일 11:00, 15:00</span>
+                <span><i class="fa-solid fa-location-dot"></i> 자연 체험 구역</span>
+              </div>
+            </div>
+          </div>
+          <div class="prog-card reveal">
+            <img src="imgs/s4-img3.png" alt="가족 대회" />
+            <div class="prog-card-body">
+              <div class="prog-tag">👨‍👩‍👧 FAMILY GAME</div>
+              <h3>가족 물놀이 대회</h3>
+              <p>가족 팀을 이뤄 참여하는 흥미진진한 물놀이 게임 대회! 물 옮기기, 풍선 터트리기 등 가족 모두가 웃음꽃을 피울 수 있는 즐거운 경쟁이 펼쳐집니다.</p>
+              <div class="prog-meta">
+                <span><i class="fa-regular fa-calendar"></i> 매일 13:00, 16:00</span>
+                <span><i class="fa-solid fa-location-dot"></i> 야외 광장</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== GUIDE ===== -->
+  <section id="guide">
+    <div class="container">
+      <div class="reveal">
+        <div class="badge">GUIDE &amp; MAP</div>
+        <h2 class="section-title">가이드 &amp; 편의시설</h2>
+        <p class="section-sub">꼭 알아두어야 할 <span>방문 가이드</span>와 편의시설 정보</p>
+      </div>
+
+      <div class="guide-grid reveal">
+        <!-- 포토존 -->
+        <div class="guide-card">
+          <div class="guide-card-header">
+            <i class="fa-solid fa-camera"></i>
+            <h3>인스타 핫플 포토존</h3>
+          </div>
+          <div class="guide-card-body">
+            <div class="photozone-list">
+              <div class="photo-item">
+                <img src="imgs/s3-img1.png" alt="수상 포토존" />
+                <div class="photo-label">💧 수상 포토존</div>
+              </div>
+              <div class="photo-item">
+                <img src="imgs/s3-img2.jpg" alt="야간 조명 포토존" />
+                <div class="photo-label">✨ 야간 조명존</div>
+              </div>
+              <div class="photo-item">
+                <img src="imgs/s3-img3.jpg" alt="대형 조형물" />
+                <div class="photo-label">🎨 대형 조형물</div>
+              </div>
+              <div class="photo-item">
+                <img src="imgs/s3-img4.png" alt="숲길 포토존" />
+                <div class="photo-label">🌿 숲길 포토존</div>
+              </div>
+            </div>
+            <p style="margin-top:1rem;font-size:.8rem;color:var(--text-lt);"><i class="fa-brands fa-instagram" style="color:#e1306c;"></i> <strong>#장흥물축제</strong> 해시태그로 SNS에 업로드하면 경품 추첨 이벤트 참여!</p>
+          </div>
+        </div>
+
+        <!-- 편의시설 -->
+        <div class="guide-card">
+          <div class="guide-card-header">
+            <i class="fa-solid fa-info-circle"></i>
+            <h3>수유실 &amp; 편의시설 안내</h3>
+          </div>
+          <div class="guide-card-body">
+            <div class="facility-list">
+              <div class="facility-item">
+                <div class="fi-icon"><i class="fa-solid fa-baby"></i></div>
+                <div>
+                  <h4>수유실·유아 휴게실</h4>
+                  <p>안내동 1층 / 매일 09:00~21:00 운영<br>냉난방, 수유 의자, 기저귀 교환대 완비</p>
+                </div>
+              </div>
+              <div class="facility-item">
+                <div class="fi-icon"><i class="fa-solid fa-wheelchair"></i></div>
+                <div>
+                  <h4>장애인·노약자 편의시설</h4>
+                  <p>전 구역 휠체어 이동 경로 완비<br>장애인 전용 화장실·샤워실 운영</p>
+                </div>
+              </div>
+              <div class="facility-item">
+                <div class="fi-icon"><i class="fa-solid fa-shirt"></i></div>
+                <div>
+                  <h4>탈의실 &amp; 샤워실</h4>
+                  <p>남·녀 탈의실 각 2개동 운영<br>샤워 부스 40칸 (유료: 1,000원)</p>
+                </div>
+              </div>
+              <div class="facility-item">
+                <div class="fi-icon"><i class="fa-solid fa-utensils"></i></div>
+                <div>
+                  <h4>먹거리 장터</h4>
+                  <p>장흥 한우·키조개·표고버섯 등 특산물<br>60여 개 음식 부스 운영</p>
+                </div>
+              </div>
+              <div class="facility-item">
+                <div class="fi-icon"><i class="fa-solid fa-kit-medical"></i></div>
+                <div>
+                  <h4>의무실 &amp; 안전요원</h4>
+                  <p>의무실 상시 운영 (간호사 24시간 대기)<br>수상 안전요원 30명 배치</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Map -->
+      <div class="map-placeholder reveal">
+        <img src="imgs/s5-img2.png" alt="지도" />
+        <div class="map-info">
+          <div class="map-info-item"><i class="fa-solid fa-location-dot"></i> 탐진강과 편백숲 우드랜드, 빠삐용zip 일원/ 전라남도 장흥군 장흥읍 건산리 805</div>
+          <div class="map-info-item"><i class="fa-solid fa-phone"></i> 061-860-5771</div>
+          <div class="map-info-item"><i class="fa-solid fa-clock"></i> 09:00 ~ 22:00 (야간 프로그램 별도)</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGISTICS ===== -->
+  <section id="logistics">
+    <div class="container">
+      <div class="reveal">
+        <div class="badge">TRANSPORT &amp; PARKING</div>
+        <h2 class="section-title">교통 &amp; 주차 정보</h2>
+        <p class="section-sub"><span>셔틀버스</span>를 이용하면 더욱 편리하게 방문하실 수 있습니다</p>
+      </div>
+
+      <div class="logistics-grid reveal">
+        <!-- Shuttle Bus -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <i class="fa-solid fa-bus"></i> 셔틀버스 시간표
+          </div>
+          <table class="styled-table">
+            <thead>
+              <tr>
+                <th>노선</th>
+                <th>출발지</th>
+                <th>출발 시간</th>
+                <th>소요</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="table-badge">A</span></td>
+                <td>우드랜드 ↔ 탐진강(빠삐용zip)</td>
+                <td>09:00 ~ 22:00 (15분 간격)</td>
+                <td>약 10분</td>
+              </tr>
+              <tr>
+                <td><span class="table-badge">B</span></td>
+                <td>광주 유스퀘어(직행)</td>
+                <td>08:30 / 10:30 / 13:30</td>
+                <td>약 80분</td>
+              </tr>
+              <tr>
+                <td><span class="table-badge">C</span></td>
+                <td>장흥공용버스터미널</td>
+                <td>매시 정각/30분 출발</td>
+                <td>약 5분</td>
+              </tr>
+              <tr>
+                <td><span class="table-badge">D</span></td>
+                <td>장흥역(임시) / 나주역 연계</td>
+                <td>열차 도착 시간 맞춤 운영</td>
+                <td>약 20분</td>
+              </tr>
+              <tr>
+                <td colspan="4" style="font-size:.78rem;color:var(--text-lt);padding:.7rem 1rem;">* 비고: 야간 '빠삐용zip' 풀파티 이용객을 위해 금/토요일은 귀가 셔틀 23:00까지 연장 운영.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Parking -->
+        <div class="table-card">
+          <div class="table-card-header">
+            <i class="fa-solid fa-square-parking"></i> 주차 안내
+          </div>
+          <div class="parking-info">
+            <div class="parking-item">
+              <span class="pk-label"><i class="fa-solid fa-car" style="margin-right:.4rem;color:var(--main);"></i> 주차장 위치</span>
+              <span class="pk-val">장흥군 탐진강변 및 우드랜드 일대 총 5개소</span>
+            </div>
+            <div class="parking-item">
+              <span class="pk-label"><i class="fa-solid fa-square-parking" style="margin-right:.4rem;color:var(--main);"></i> 주차 가능 대수</span>
+              <span class="pk-val">약 1,600대</span>
+            </div>
+            <div class="parking-item">
+              <span class="pk-label"><i class="fa-solid fa-won-sign" style="margin-right:.4rem;color:var(--main);"></i> 주차 요금</span>
+              <span class="pk-val">축제 기간 무료 운영</span>
+            </div>
+            <div class="parking-item">
+              <span class="pk-label"><i class="fa-solid fa-bus" style="margin-right:.4rem;color:var(--main);"></i> 대형 버스</span>
+              <span class="pk-val">별도 주차장 안내</span>
+            </div>
+            <div class="parking-item">
+              <span class="pk-label"><i class="fa-solid fa-road" style="margin-right:.4rem;color:var(--main);"></i> 내비게이션</span>
+              <span class="pk-val">'장흥 탐진강 주차장' 또는 '편백숲 우드랜드'</span>
+            </div>
+
+            <table class="styled-table" style="margin-top:1rem;">
+              <thead>
+                <tr>
+                  <th>주차구역</th>
+                  <th>위치</th>
+                  <th>규모</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>A구역 (메인)</td>
+                  <td>탐진강변 둔치</td>
+                  <td>700대</td>
+                </tr>
+                <tr>
+                  <td>B구역</td>
+                  <td>편백숲 우드랜드 입구</td>
+                  <td>500대</td>
+                </tr>
+                <tr>
+                  <td>C구역 (임시)</td>
+                  <td>장흥 공설운동장</td>
+                  <td>400대</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notice -->
+      <div class="notice-box reveal">
+        <h4><i class="fa-solid fa-triangle-exclamation"></i> 방문 시 꼭 확인하세요!</h4>
+        <ul>
+          <li>수영복, 물놀이 용품은 개인 지참을 권장합니다. (현장 대여 가능, 유료)</li>
+          <li>반려동물 동반 입장은 일부 구역에 제한될 수 있습니다. 사전 확인 바랍니다.</li>
+          <li>주말 및 공휴일에는 주차 혼잡이 예상되므로 셔틀버스 이용을 강력히 권장합니다.</li>
+          <li>음식물 반입은 일부 구역에서만 허용됩니다. 안내 표지판을 확인해 주세요.</li>
+          <li>야간 프로그램(EDM 풀파티)은 만 18세 이상 입장 가능합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer id="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="logo-text">🌊 정남진 장흥 물축제</div>
+          <p>2026년 올여름, 물과 숲이 어우러진 청정 장흥에서 잊지 못할 추억을 만들어 보세요. 대한민국 대표 여름 축제로 모든 세대가 함께 즐기는 공간을 만들겠습니다.</p>
+          <div class="contact">
+            <span><i class="fa-solid fa-building"></i> 주최: 장흥군 &nbsp;|&nbsp; 주관: 재단법인 장흥축제관광재단</span>
+            <span><i class="fa-solid fa-phone"></i> 축제사무국: 061-860-5771</span>
+            <span><i class="fa-solid fa-envelope"></i> waterfest@jangheung.go.kr</span>
+          </div>
+          <div class="sns-links" style="margin-top:1.2rem;">
+            <a href="#" class="sns-link" aria-label="인스타그램"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="sns-link" aria-label="유튜브"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="sns-link" aria-label="페이스북"><i class="fa-brands fa-facebook-f"></i></a>
+            <a href="#" class="sns-link" aria-label="블로그"><i class="fa-brands fa-naver" style="font-style:normal;font-size:.75rem;font-weight:700;letter-spacing:-.02em;">N</i></a>
+            <a href="#" class="sns-link" aria-label="카카오"><i class="fa-brands fa-kaggle" style="font-style:normal;font-size:.75rem;font-weight:700;">K</i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#about"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>축제 소개</a></li>
+            <li><a href="#program"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>프로그램 안내</a></li>
+            <li><a href="#guide"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>관람 가이드</a></li>
+            <li><a href="#logistics"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>교통 &amp; 주차</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>자주 묻는 질문</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>예약 / 문의</h4>
+          <ul>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>온라인 예약</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>단체 예약 문의</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>행사 참여 신청</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>자원봉사 신청</a></li>
+            <li><a href="#"><i class="fa-solid fa-chevron-right" style="font-size:.7rem;margin-right:.3rem;"></i>보도자료</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 장흥군청 &amp; 장흥군 문화관광재단. All rights reserved.</span>
+        <span>개인정보처리방침 &nbsp;|&nbsp; 이용약관</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FAB -->
+  <div class="fab">
+    <span class="fab-label">지금 예약하기</span>
+    <button class="fab-main" onclick="alert('예약 페이지로 이동합니다.')">
+      <i class="fa-solid fa-calendar-check"></i>
+    </button>
+  </div>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script>
+  $(function () {
+
+    /* ── Navbar scroll class ── */
+    $(window).on('scroll', function () {
+      if ($(this).scrollTop() > 60) {
+        $('#navbar').addClass('scrolled');
+      } else {
+        $('#navbar').removeClass('scrolled');
+      }
+    });
+
+    /* ── Hamburger menu ── */
+    $('#hamburger').on('click', function () {
+      $('#mobileMenu').slideToggle(250);
+    });
+    $('.menu-link').on('click', function () {
+      $('#mobileMenu').slideUp(250);
+    });
+
+    /* ── Smooth scroll ── */
+    $('a[href^="#"]').on('click', function (e) {
+      var target = $(this.hash);
+      if (!target.length) return;
+      e.preventDefault();
+      var offset = $('#navbar').outerHeight() + 20;
+      $('html, body').animate({ scrollTop: target.offset().top - offset }, 600, 'swing');
+    });
+
+    /* ── Tab UI ── */
+    $('.tab-btn').on('click', function () {
+      var tab = $(this).data('tab');
+      $('.tab-btn').removeClass('active');
+      $(this).addClass('active');
+      $('.tab-content').removeClass('active').hide();
+      $('#tab-' + tab).addClass('active').fadeIn(300);
+    });
+
+    /* ── Reveal on scroll ── */
+    function checkReveal () {
+      $('.reveal').each(function () {
+        var elemTop = $(this).offset().top;
+        var viewBottom = $(window).scrollTop() + $(window).height();
+        if (elemTop < viewBottom - 60) {
+          $(this).addClass('visible');
+        }
+      });
+    }
+    $(window).on('scroll', checkReveal);
+    checkReveal();
+
+    /* ── Countdown Timer ── */
+    var target = new Date('2026-07-25T09:00:00');
+
+    function updateCountdown () {
+      var now  = new Date();
+      var diff = target - now;
+      if (diff <= 0) {
+        $('#cd-days').text('00');
+        $('#cd-hours').text('00');
+        $('#cd-mins').text('00');
+        $('#cd-secs').text('00');
+        return;
+      }
+      var days  = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var mins  = Math.floor((diff % 3600000)  /   60000);
+      var secs  = Math.floor((diff %   60000)  /    1000);
+      $('#cd-days').text( String(days).padStart(2, '0'));
+      $('#cd-hours').text(String(hours).padStart(2, '0'));
+      $('#cd-mins').text( String(mins).padStart(2, '0'));
+      $('#cd-secs').text( String(secs).padStart(2, '0'));
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    /* ── Bubble generator ── */
+    var $bubbles = $('#bubbles');
+    for (var i = 0; i < 18; i++) {
+      (function (i) {
+        var size   = Math.random() * 40 + 10;
+        var left   = Math.random() * 100;
+        var delay  = Math.random() * 12;
+        var dur    = Math.random() * 10 + 8;
+        $('<div class="bubble"></div>').css({
+          width:  size + 'px',
+          height: size + 'px',
+          left:   left + '%',
+          animationDuration: dur + 's',
+          animationDelay:    delay + 's',
+        }).appendTo($bubbles);
+      })(i);
+    }
+
+    /* ── Staggered card reveal ── */
+    $('.about-card, .prog-card').each(function (i) {
+      $(this).css('transition-delay', (i * 0.1) + 's');
+    });
+
+  });
+  </script>
+
+</body>
+</html>
